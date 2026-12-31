@@ -35,6 +35,7 @@ package com.milo.app
 import okhttp3.*
 import org.json.JSONArray
 import org.json.JSONObject
+import okhttp3.MediaType.Companion.toMediaType
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
