@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#1A1A1A"
+    android:elevation="12dp">
+
+    <!-- Title bar: drag anywhere on it to move the window, X to close -->
+    <LinearLayout
+        android:id="@+id/browserTitleBar"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="#2A2A2A"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="4dp">
+
+        <TextView
+            android:id="@+id/browserTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="#FFFFFF"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="Milo browser" />
+
+        <TextView
+            android:id="@+id/browserCloseBtn"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp" />
+    </LinearLayout>
+
+    <!-- Fixed-size content area; WebView fills it -->
+    <FrameLayout
+        android:id="@+id/browserContentFrame"
+        android:layout_width="340dp"
+        android:layout_height="560dp">
+
+        <WebView
+            android:id="@+id/browserWebView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <!-- Drag this corner to resize the window -->
+    <TextView
+        android:id="@+id/browserResizeHandle"
+        android:layout_width="match_parent"
+        android:layout_height="28dp"
+        android:background="#2A2A2A"
+        android:gravity="center"
+        android:text="⤡ drag to resize"
+        android:textColor="#888888"
+        android:textSize="11sp" />
+
+</LinearLayout>

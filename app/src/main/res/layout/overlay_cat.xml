@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal">
+
+    <!-- Speech bubble: shows what Dexter heard / is replying -->
+    <TextView
+        android:id="@+id/bubbleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:maxWidth="220dp"
+        android:background="#CC222222"
+        android:textColor="#FFFFFF"
+        android:padding="8dp"
+        android:visibility="gone"
+        android:text="" />
+
+    <!-- The cat itself. Swap this TextView for an ImageView with your own
+         sprite/animation once you have real art, same as @dexter.copilot's
+         pixel-art cat. Emoji keeps this skeleton runnable with zero assets. -->
+    <TextView
+        android:id="@+id/catView"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:gravity="center"
+        android:textSize="40sp"
+        android:text="🐱" />
+
+</LinearLayout>

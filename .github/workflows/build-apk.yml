@@ -1,0 +1,55 @@
+name: Build Milo APK
+
+# Runs automatically every time code is pushed to main, and can also be
+# triggered by hand from the Actions tab ("Run workflow" button).
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Build debug APK
+        run: ./gradlew assembleDebug
+
+      - name: Find and rename the built APK
+        id: apk
+        run: |
+          APK_PATH=$(find app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          RENAMED="app/build/outputs/apk/debug/milo-debug.apk"
+          cp "$APK_PATH" "$RENAMED"
+          echo "path=$RENAMED" >> "$GITHUB_OUTPUT"
+
+      # This is what makes it a one-tap phone download: a GitHub Release
+      # page with the .apk attached as a direct file, instead of a zipped
+      # Actions "artifact" that needs a computer to unzip.
+      - name: Publish as a downloadable release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: "Milo — latest build"
+          body: |
+            Automatically built from the latest code on `main`.
+            Download **milo-debug.apk** below, open it on your phone, and
+            allow "install from this source" if Android asks.
+          files: ${{ steps.apk.outputs.path }}
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
