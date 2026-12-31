@@ -37,6 +37,11 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="Add AI keys" />
+
         <service
             android:name=".OverlayService"
             android:exported="false"

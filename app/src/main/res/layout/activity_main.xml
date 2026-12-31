@@ -35,11 +35,18 @@
         android:text="2. Allow mic, SMS and contacts" />
 
     <Button
+        android:id="@+id/btnApiKeys"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="3. Add AI keys (free)" />
+
+    <Button
         android:id="@+id/btnStart"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="3. Start Milo" />
+        android:text="4. Start Milo" />
 
     <Button
         android:id="@+id/btnStop"

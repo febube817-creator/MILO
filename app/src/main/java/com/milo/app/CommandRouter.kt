@@ -54,7 +54,7 @@ object CommandRouter {
 
             else -> {
                 // Default: let the AI brain answer naturally.
-                AiClient.ask(heard) { reply, _ ->
+                AiClient.ask(context, heard) { reply, _ ->
                     respond(reply)
                 }
             }

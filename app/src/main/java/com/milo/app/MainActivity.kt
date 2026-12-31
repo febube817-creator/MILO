@@ -30,6 +30,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnOverlayPermission.setOnClickListener { requestOverlayPermission() }
         binding.btnOtherPermissions.setOnClickListener { requestRuntimePermissions() }
+        binding.btnApiKeys.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
         binding.btnStart.setOnClickListener { startMilo() }
         binding.btnStop.setOnClickListener { stopService(Intent(this, OverlayService::class.java)) }
 
@@ -46,9 +47,11 @@ class MainActivity : AppCompatActivity() {
         val hasOverlay = Settings.canDrawOverlays(this)
         val hasMic = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) ==
             PackageManager.PERMISSION_GRANTED
+        val hasKey = ApiKeys.hasAnyKey(this)
         binding.statusText.text =
             "Overlay permission: ${if (hasOverlay) "✅" else "❌"}\n" +
-            "Mic permission: ${if (hasMic) "✅" else "❌"}"
+            "Mic permission: ${if (hasMic) "✅" else "❌"}\n" +
+            "AI key added: ${if (hasKey) "✅" else "❌"}"
     }
 
     private fun requestOverlayPermission() {

@@ -5,7 +5,9 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.PixelFormat
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
@@ -47,6 +49,7 @@ class OverlayService : Service(), RecognitionListener, TextToSpeech.OnInitListen
     private var tts: TextToSpeech? = null
     private var listening = false
     private val floatingBrowser by lazy { FloatingBrowserWindow(this) }
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -181,8 +184,16 @@ class OverlayService : Service(), RecognitionListener, TextToSpeech.OnInitListen
                 heard = command,
                 openFloating = { url -> floatingBrowser.show(url) },
                 respond = { reply ->
-                    showBubble(reply)
-                    speak(reply)
+                    // AiClient's network callback (used for general
+                    // questions) fires on a background thread, not the
+                    // main thread — touching a View or TTS from there
+                    // throws silently and used to make Milo look like it
+                    // just sat there listening forever. Always hop back
+                    // to the main thread before updating UI or speaking.
+                    mainHandler.post {
+                        showBubble(reply)
+                        speak(reply)
+                    }
                 }
             )
         }
