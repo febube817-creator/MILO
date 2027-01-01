@@ -17,6 +17,7 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.app.NotificationCompat
 import java.util.Locale
@@ -41,7 +42,7 @@ class OverlayService : Service(), RecognitionListener, TextToSpeech.OnInitListen
 
     private lateinit var windowManager: WindowManager
     private lateinit var overlayView: View
-    private lateinit var catView: TextView
+    private lateinit var catView: ImageView
     private lateinit var bubbleText: TextView
     private lateinit var params: WindowManager.LayoutParams
 

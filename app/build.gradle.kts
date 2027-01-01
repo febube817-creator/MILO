@@ -11,8 +11,8 @@ android {
         applicationId = "com.milo.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1-skeleton"
+        versionCode = 2
+        versionName = "0.2-real-cat-app-launch-sms-send"
     }
 
     buildTypes {

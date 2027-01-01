@@ -18,15 +18,13 @@
         android:visibility="gone"
         android:text="" />
 
-    <!-- The cat itself. Swap this TextView for an ImageView with your own
-         sprite/animation once you have real art, same as @dexter.copilot's
-         pixel-art cat. Emoji keeps this skeleton runnable with zero assets. -->
-    <TextView
+    <!-- The cat itself: an original black-and-white cartoon cat sprite
+         (see drawable/ic_milo_cat.xml), not the emoji placeholder. -->
+    <ImageView
         android:id="@+id/catView"
         android:layout_width="64dp"
         android:layout_height="64dp"
-        android:gravity="center"
-        android:textSize="40sp"
-        android:text="🐱" />
+        android:src="@drawable/ic_milo_cat"
+        android:contentDescription="Milo" />
 
 </LinearLayout>

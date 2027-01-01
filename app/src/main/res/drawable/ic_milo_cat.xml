@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Original black-and-white cartoon cat face for Milo's floating overlay.
+  Not a copy of any existing mascot — designed from scratch so there's
+  real art here instead of the emoji placeholder.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Ears (black) -->
+    <path
+        android:pathData="M18,30 L30,8 L40,32 Z"
+        android:fillColor="#1A1A1A" />
+    <path
+        android:pathData="M82,30 L70,8 L60,32 Z"
+        android:fillColor="#1A1A1A" />
+
+    <!-- Inner ears (white) -->
+    <path
+        android:pathData="M24,27 L30,16 L35,29 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M76,27 L70,16 L65,29 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Head (white, black outline) -->
+    <path
+        android:pathData="M50,20 C72,20 86,36 86,56 C86,76 70,90 50,90 C30,90 14,76 14,56 C14,36 28,20 50,20 Z"
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="3" />
+
+    <!-- Black patch over one eye, Dexter-style asymmetry but original shape -->
+    <path
+        android:pathData="M58,30 C72,30 80,42 78,56 C76,50 68,44 58,44 C52,44 47,47 45,52 C43,42 48,32 58,30 Z"
+        android:fillColor="#1A1A1A" />
+
+    <!-- Eyes -->
+    <circle
+        android:cx="38"
+        android:cy="58"
+        android:radius="5.5"
+        android:fillColor="#1A1A1A" />
+    <circle
+        android:cx="64"
+        android:cy="58"
+        android:radius="5.5"
+        android:fillColor="#1A1A1A" />
+
+    <!-- Eye shine -->
+    <circle
+        android:cx="40"
+        android:cy="56"
+        android:radius="1.6"
+        android:fillColor="#FFFFFF" />
+    <circle
+        android:cx="66"
+        android:cy="56"
+        android:radius="1.6"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Nose -->
+    <path
+        android:pathData="M47,68 L53,68 L50,72 Z"
+        android:fillColor="#1A1A1A" />
+
+    <!-- Mouth -->
+    <path
+        android:pathData="M50,72 C50,76 46,78 43,76 M50,72 C50,76 54,78 57,76"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="2.2"
+        android:fillColor="#00000000" />
+
+    <!-- Whiskers -->
+    <path
+        android:pathData="M10,60 L28,58 M10,68 L28,64 M90,60 L72,58 M90,68 L72,64"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="1.6"
+        android:fillColor="#00000000" />
+
+</vector>
