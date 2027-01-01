@@ -38,28 +38,21 @@
         android:pathData="M58,30 C72,30 80,42 78,56 C76,50 68,44 58,44 C52,44 47,47 45,52 C43,42 48,32 58,30 Z"
         android:fillColor="#1A1A1A" />
 
-    <!-- Eyes -->
-    <circle
-        android:cx="38"
-        android:cy="58"
-        android:radius="5.5"
+    <!-- Eyes (vector drawables have no <circle> element — AAPT rejects it;
+         these are circles expressed as two-arc paths instead). -->
+    <path
+        android:pathData="M32.5,58 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0 Z"
         android:fillColor="#1A1A1A" />
-    <circle
-        android:cx="64"
-        android:cy="58"
-        android:radius="5.5"
+    <path
+        android:pathData="M58.5,58 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0 Z"
         android:fillColor="#1A1A1A" />
 
     <!-- Eye shine -->
-    <circle
-        android:cx="40"
-        android:cy="56"
-        android:radius="1.6"
+    <path
+        android:pathData="M38.4,56 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z"
         android:fillColor="#FFFFFF" />
-    <circle
-        android:cx="66"
-        android:cy="56"
-        android:radius="1.6"
+    <path
+        android:pathData="M64.4,56 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z"
         android:fillColor="#FFFFFF" />
 
     <!-- Nose -->
